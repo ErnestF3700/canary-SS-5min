@@ -1,0 +1,21 @@
+# === Terraform build files ===
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.backup
+
+# Lock file (opcjonalnie - można commitować jeśli chcesz trzymać wersje providerów)
+.terraform.lock.hcl
+
+# Crash logs (tworzą się przy błędach wykonania)
+crash.log
+
+# Override files (lokalne zmiany, np. testowe)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# VS Code
+.vscode/

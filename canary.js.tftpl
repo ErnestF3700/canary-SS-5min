@@ -1,0 +1,22 @@
+var synthetics = require("Synthetics");
+const log = require("SyntheticsLogger");
+
+const URL = "${url}";
+
+const script = async function () {
+  const page = await synthetics.getPage();
+
+  await synthetics.executeStep("open-and-screenshot", async function () {
+    const response = await page.goto(URL, { waitUntil: ["load", "networkidle0"], timeout: 30000 });
+
+    if (!response || response.status() >= 400) {
+      throw new Error("HTTP " + (response ? response.status() : "NO_RESPONSE") + " when loading " + URL);
+    }
+
+    await new Promise(r => setTimeout(r, 2000));
+    await synthetics.takeScreenshot("page", "loaded");
+    log.info("Screenshot captured.");
+  });
+};
+
+exports.handler = async () => { return await script(); };
